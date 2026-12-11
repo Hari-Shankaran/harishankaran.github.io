@@ -1,315 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>hari shankaran</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: Georgia, serif;
-    background: #8abcff;
-    color: #fff;
-    font-weight: 400;
-    line-height: 1.6;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  ::selection { background: rgba(255,255,255,0.25); }
-  a { color: #fff; text-decoration: none; }
-
-  .site {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 0 32px 80px;
-  }
-
-  /* ─── HEADER: name left, nav right, same line ─── */
-  header {
-    padding: 52px 0 52px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 32px;
-  }
-
-  .site-name a {
-    font-size: 40px;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    transition: opacity 0.15s;
-  }
-
-  .site-name a:hover { opacity: 0.7; }
-
-  nav {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 6px;
-    padding-top: 2px;
-  }
-
-  nav a {
-    font-size: 20px;
-    font-weight: 400;
-    color: rgba(255,255,255,0.4);
-    transition: color 0.15s;
-  }
-
-  nav a:hover { color: rgba(255,255,255,0.75); }
-  nav a.on { color: #fff; }
-
-  /* ─── PAGES ─── */
-  .pg { display: none; }
-  .pg.show { display: block; animation: fin 0.25s ease; }
-  @keyframes fin { from { opacity: 0; } to { opacity: 1; } }
-
-  /* ─── ABOUT ─── */
-  .about-body {
-    font-size: 18px;
-    font-weight: 300;
-    line-height: 1.85;
-    max-width: 540px;
-  }
-
-  .about-body p + p { margin-top: 16px; }
-
-  .about-body a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: rgba(255,255,255,0.3);
-    transition: text-decoration-color 0.15s;
-  }
-
-  .about-body a:hover { text-decoration-color: rgba(255,255,255,0.8); }
-
-  /* ─── TAG PILLS ─── */
-  .tags-row {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
-  }
-
-  .tag-btn {
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 400;
-    padding: 4px 13px;
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.18);
-    color: rgba(255,255,255,0.5);
-    cursor: pointer;
-    border-radius: 50px;
-    transition: all 0.15s;
-  }
-
-  .tag-btn:hover {
-    border-color: rgba(255,255,255,0.4);
-    color: rgba(255,255,255,0.8);
-  }
-
-  .tag-btn.on {
-    background: #fff;
-    border-color: #fff;
-    color: #8abcff;
-    font-weight: 500;
-  }
-
-  /* ─── ARTICLE LIST ─── */
-  .nlist { list-style: none; }
-
-  .nlist a {
-    display: block;
-    padding: 14px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    transition: padding-left 0.15s;
-  }
-
-  .nlist li:first-child a {
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-
-  .nlist a:hover { padding-left: 6px; }
-
-  .n-title {
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 1.4;
-    margin-bottom: 3px;
-  }
-
-  .n-meta {
-    font-size: 12px;
-    color: rgba(255,255,255,0.4);
-  }
-
-  .n-meta-tag { color: rgba(255,255,255,0.55); }
-
-  .empty-msg {
-    font-size: 14px;
-    font-weight: 300;
-    color: rgba(255,255,255,0.35);
-    padding: 24px 0;
-  }
-
-  /* ─── MOBILE ─── */
-  @media (max-width: 600px) {
-    .site { padding: 0 20px 60px; }
-    header { padding: 40px 0 36px; flex-direction: column; gap: 16px; }
-    .site-name a { font-size: 28px; }
-    nav { flex-direction: row; align-items: flex-start; gap: 18px; }
-    nav a { font-size: 16px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hari shankaran</title>
+  <meta name="claude:search" content="a minimal black-and-white personal investing notebook site with an about page, portfolio, pitches, concept notes, a categorized reading list and a letterboxd-style podcast listening diary. set in inter, all lowercase, like a plain notes page.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
-
-<div class="site">
+<div class="wrap">
   <header>
-    <div class="site-name"><a href="#" onclick="go('about')">hari shankaran</a></div>
+    <a class="name" href="index.html">hari shankaran<svg class="logo" viewBox="0 14 98 64" aria-hidden="true"><g fill="currentColor"><path d="M96 50C80 36 55 34 35 42C27 45 21 46 16 47C14 37 8 29 1 22C7 32 10 41 11 50C9 59 7 65 3 73C9 66 13 59 16 53C26 56 50 60 70 57C80 55 89 53 96 50Z"/> <path d="M50 38C48 28 44 22 37 17C42 25 42 33 39 41Z"/> <path d="M60 56C58 65 53 71 46 75C57 72 63 66 68 56Z"/></g></svg></a>
     <nav>
-      <a href="#" data-p="about" class="on" onclick="go('about')">about</a>
-      <a href="#" data-p="notes" onclick="go('notes')">notes</a>
-      <a href="#" data-p="favorites" onclick="go('favorites')">favorites</a>
+      <a href="index.html" class="on">about</a>
+      <a href="portfolio.html">portfolio</a>
+      <a href="pitches.html">pitches</a>
+      <a href="notes/index.html">notes</a>
+      <a href="books.html">books</a>
+      <a href="podcasts.html">podcasts</a>
     </nav>
   </header>
 
-  <!-- about -->
-  <div class="pg show" id="p-about">
-    <div class="about-body">
-     <h3> hi! i'm hari.</h3>
-     <br>
-     <p>i'm a 20 something year old. i'm currently an exchange student at  <a href="https://www.unsw.edu.au/">unsw</a> in sydney, australia. </p>
-     <p>i find that the things i think about often coalesce when i write them down, and i hope this website becomes a place where i keep the things i've written.</p>
-     <p>hobbies of mine, in no particular order: pottery, blogging, manga, running. </p>
-     <p>things i like to think about, in alphabetical order: buildings, businesses, clothes, decisions, health, technology.</p>
+  <h1>hey! i'm hari</h1>
+  <p class="sub">i'm learning to invest, and documenting my journey here.</p>
 
-     <p> you can read my latest piece here. here is a list of work i like. to get in touch, please email me.</p>
-    </div>
-  </div>
+  <p>i studied math and art history at williams college, and graduated in december 2026. through various internships, i developed an interest in understanding the story of a company: how it works, where it stands, and where it's going.</p>
+  <p>i'm interested in investing in public and private companies, and am learning more about the kind of businesses i want to invest in. i am interested in tmt (software, storage) and financials (payments, banking).</p>
+  <p>i believe that the banking system is the best way to understand the overall economy, and technology is the best way to see where the world is going.</p>
+  <p>this site is where i track my journey and write as a way to synthesize my learnings. you can find my <a href="portfolio.html">portfolio</a> and <a href="pitches.html">pitches</a>, <a href="notes/index.html">notes</a> on how things work, and the <a href="books.html">books</a> and <a href="podcasts.html">podcasts</a> i've consumed.</p>
+  <p>to get in touch, email me at <a href="mailto:hs14@williams.edu">hs14@williams.edu</a></p>
 
-  <!-- notes -->
-  <div class="pg" id="p-notes">
-    <div class="tags-row" id="tagsRow"></div>
-    <ul class="nlist" id="notesList"></ul>
-    <div class="empty-msg" id="notesEmpty" style="display:none;">nothing here yet.</div>
-  </div>
-
-  <!-- favorites -->
-  <div class="pg" id="p-favorites">
-    <ul class="nlist" id="favList"></ul>
-    <div class="empty-msg" id="favEmpty" style="display:none;">nothing here yet.</div>
-  </div>
+  <footer>© 2026 hari shankaran · last updated dec 2026</footer>
 </div>
-
-<script>
-/*
-  HOW TO ADD ARTICLES
-  ===================
-  1. Create an HTML file in articles/notes/ or articles/favorites/
-     (copy TEMPLATE.html and replace the content)
-  2. Add an entry to NOTES or FAVORITES below
-  3. Commit both changes to your repo
-*/
-
-const NOTES = [
-  // {
-  //   title: "on choosing depth over breadth",
-  //   date: "2026-03-15",
-  //   tags: ["life", "decisions"],
-  //   url: "articles/notes/on-choosing-depth-over-breadth.html"
-  // },
-];
-
-const FAVORITES = [
-  // {
-  //   title: "margin of safety — seth klarman",
-  //   date: "2026-03-10",
-  //   tags: [],
-  //   url: "articles/favorites/margin-of-safety.html"
-  // },
-];
-
-let activeTag = 'all';
-
-function go(p) {
-  document.querySelectorAll('.pg').forEach(el => el.classList.remove('show'));
-  document.getElementById('p-' + p).classList.add('show');
-  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.p === p));
-  return false;
-}
-
-function render() { renderNotes(); renderFav(); }
-
-function allTags() {
-  const s = new Set();
-  NOTES.forEach(n => (n.tags || []).forEach(t => s.add(t)));
-  return [...s].sort();
-}
-
-function renderNotes() {
-  const tags = allTags();
-  const tagEl = document.getElementById('tagsRow');
-  if (!tags.length) {
-    tagEl.innerHTML = '';
-  } else {
-    tagEl.innerHTML =
-      `<button class="tag-btn ${activeTag === 'all' ? 'on' : ''}" onclick="setTag('all')">all</button>` +
-      tags.map(t => `<button class="tag-btn ${activeTag === t ? 'on' : ''}" onclick="setTag('${esc(t)}')">${esc(t)}</button>`).join('');
-  }
-
-  const items = (activeTag === 'all' ? NOTES : NOTES.filter(n => (n.tags || []).includes(activeTag)))
-    .sort((a, b) => new Date(b.date) - new Date(a.date));
-
-  const ul = document.getElementById('notesList');
-  const em = document.getElementById('notesEmpty');
-
-  if (!items.length) { ul.innerHTML = ''; em.style.display = 'block'; return; }
-  em.style.display = 'none';
-
-  ul.innerHTML = items.map(n => {
-    const tagHtml = (n.tags || []).map(t => `<span class="n-meta-tag">${esc(t)}</span>`).join(', ');
-    return `<li><a href="${n.url}">
-      <div class="n-title">${esc(n.title)}</div>
-      <div class="n-meta">${fmtDate(n.date)}${tagHtml ? ' · ' + tagHtml : ''}</div>
-    </a></li>`;
-  }).join('');
-}
-
-function renderFav() {
-  const items = FAVORITES.sort((a, b) => new Date(b.date) - new Date(a.date));
-  const ul = document.getElementById('favList');
-  const em = document.getElementById('favEmpty');
-
-  if (!items.length) { ul.innerHTML = ''; em.style.display = 'block'; return; }
-  em.style.display = 'none';
-
-  ul.innerHTML = items.map(n => {
-    return `<li><a href="${n.url}">
-      <div class="n-title">${esc(n.title)}</div>
-      <div class="n-meta">${fmtDate(n.date)}</div>
-    </a></li>`;
-  }).join('');
-}
-
-function setTag(t) { activeTag = t; renderNotes(); }
-
-function fmtDate(str) {
-  const d = new Date(str + 'T00:00:00');
-  const m = ['january','february','march','april','may','june','july','august','september','october','november','december'];
-  return `${m[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
-}
-
-function esc(s) { const e = document.createElement('span'); e.textContent = s; return e.innerHTML; }
-
-render();
-</script>
 
 </body>
 </html>

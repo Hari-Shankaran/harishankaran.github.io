@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>books · hari shankaran</title>
+  <meta name="claude:search" content="a minimal black-and-white personal investing notebook site with an about page, portfolio, pitches, concept notes, a categorized reading list and a letterboxd-style podcast listening diary. set in inter, all lowercase, like a plain notes page.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="name" href="index.html">hari shankaran<svg class="logo" viewBox="0 14 98 64" aria-hidden="true"><g fill="currentColor"><path d="M96 50C80 36 55 34 35 42C27 45 21 46 16 47C14 37 8 29 1 22C7 32 10 41 11 50C9 59 7 65 3 73C9 66 13 59 16 53C26 56 50 60 70 57C80 55 89 53 96 50Z"/> <path d="M50 38C48 28 44 22 37 17C42 25 42 33 39 41Z"/> <path d="M60 56C58 65 53 71 46 75C57 72 63 66 68 56Z"/></g></svg></a>
+    <nav>
+      <a href="index.html">about</a>
+      <a href="portfolio.html">portfolio</a>
+      <a href="pitches.html">pitches</a>
+      <a href="notes/index.html">notes</a>
+      <a href="books.html" class="on">books</a>
+      <a href="podcasts.html">podcasts</a>
+    </nav>
+  </header>
+
+  <h1>books</h1>
+  <p class="sub">my reading list. bold = read.</p>
+  <p class="muted small"><span data-count-bold="all-books"></span> read · <span data-count="all-books"></span> on the list</p>
+  <div id="all-books">
+  <h2>tech</h2>
+  <ul class="log books">
+    <li><b>the prince of silicon valley</b>, randall smith</li>
+    <li><b>startup nation</b>, dan senor and saul singer</li>
+    <li>chip war, chris miller</li>
+    <li>the innovator's dilemma, clayton christensen</li>
+    <li>the everything store, brad stone</li>
+    <li>zero to one, peter thiel</li>
+    <li>the hard thing about hard things, ben horowitz</li>
+  </ul>
+  <h2>macro</h2>
+  <ul class="log books">
+    <li>lords of finance, liaquat ahamed</li>
+    <li>this time is different, carmen reinhart and kenneth rogoff</li>
+    <li>trade wars are class wars, matthew klein and michael pettis</li>
+    <li>the price of time, edward chancellor</li>
+    <li>principles for dealing with the changing world order, ray dalio</li>
+    <li>breakout nations, ruchir sharma</li>
+  </ul>
+  <h2>economics</h2>
+  <ul class="log books">
+    <li><b>poor economics</b>, abhijit banerjee and esther duflo</li>
+    <li>good economics for hard times, abhijit banerjee and esther duflo</li>
+  </ul>
+  <h2>history</h2>
+  <ul class="log books">
+    <li><b>the soccer war</b>, ryszard kapuściński</li>
+    <li>the power broker, robert caro</li>
+    <li>the prize, daniel yergin</li>
+    <li>the house of morgan, ron chernow</li>
+    <li>devil take the hindmost, edward chancellor</li>
+  </ul>
+  <h2>investing</h2>
+  <ul class="log books">
+    <li><b>distressed debt investing</b>, stephen moyer</li>
+    <li><b>the credit investor's handbook</b>, michael gatto</li>
+    <li>the intelligent investor, benjamin graham</li>
+    <li>margin of safety, seth klarman</li>
+    <li>the most important thing, howard marks</li>
+    <li>market wizards, jack schwager</li>
+    <li>fooling some of the people all of the time, david einhorn</li>
+  </ul>
+  <h2>finance</h2>
+  <ul class="log books">
+    <li>liar's poker, michael lewis</li>
+    <li>when genius failed, roger lowenstein</li>
+    <li>common stocks and uncommon profits, philip fisher</li>
+    <li>the outsiders, william thorndike</li>
+    <li>expectations investing, michael mauboussin and alfred rappaport</li>
+    <li>you can be a stock market genius, joel greenblatt</li>
+  </ul>
+  <h2>autobiographies</h2>
+  <ul class="log books">
+    <li><b>when breath becomes air</b>, paul kalanithi</li>
+    <li>shoe dog, phil knight</li>
+    <li>a man for all markets, edward thorp</li>
+    <li>made in america, sam walton</li>
+    <li>grinding it out, ray kroc</li>
+  </ul>
+  </div>
+
+  <footer>© 2026 hari shankaran · last updated dec 2026</footer>
+</div>
+<script>
+  // <span data-count="ID"> shows how many items are in the list with that id.
+  // <span data-count-bold="ID"> shows how many of those items are in bold (= read).
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var box = document.getElementById(el.dataset.count);
+    if (box) el.textContent = box.querySelectorAll('li').length;
+  });
+  document.querySelectorAll('[data-count-bold]').forEach(function (el) {
+    var box = document.getElementById(el.dataset.countBold);
+    if (box) el.textContent = box.querySelectorAll('li b, li strong').length;
+  });
+</script>
+</body>
+</html>
