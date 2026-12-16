@@ -1,3 +1,10 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+footer p {
+  font-size: 0;
+}
+footer p::after {
+  content: "© 2026 hari shankaran";
+  font-size: 1rem;
+}
