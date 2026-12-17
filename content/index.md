@@ -2,7 +2,7 @@
 title: hey! i'm hari
 ---
 
-i'm learning to invest, and documenting my journey here.
+### i'm learning to invest, and documenting my journey here.
 
 i studied math and art history at williams college, and graduated in december 2026. through various internships, i developed an interest in understanding the story of a company: how it works, where it stands, and where it's going.
 
